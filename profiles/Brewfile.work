@@ -1,6 +1,6 @@
 # Work-laptop tooling (Azure DevOps, Atlassian, Salesforce, New Relic, SQL Server).
-# Install with: ./scripts/bootstrap.sh --with-work
-# or: brew bundle install --file ~/dotfiles/Brewfile.work
+# Install with: ./scripts/bootstrap.sh --with work
+# or: brew bundle install --file ~/dotfiles/profiles/Brewfile.work
 
 tap "atlassian/acli"
 

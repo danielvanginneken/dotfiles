@@ -50,8 +50,9 @@ fi
 if command -v ruby >/dev/null 2>&1; then
     printf 'Checking Brewfile Ruby syntax...\n'
     ruby -c "$DOTFILES/Brewfile" >/dev/null
-    ruby -c "$DOTFILES/Brewfile.optional" >/dev/null
-    ruby -c "$DOTFILES/Brewfile.work" >/dev/null
+    for brewfile in "$DOTFILES"/profiles/Brewfile.*; do
+        ruby -c "$brewfile" >/dev/null
+    done
 fi
 
 if command -v git >/dev/null 2>&1 && [[ -d "$DOTFILES/.git" ]]; then

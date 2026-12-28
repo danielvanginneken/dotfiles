@@ -3,15 +3,19 @@
 set -Eeuo pipefail
 
 DOTFILES="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-WITH_OPTIONAL=0
-WITH_WORK=0
+PROFILES=()
 
 while (($#)); do
     case "$1" in
-        --with-optional) WITH_OPTIONAL=1 ;;
-        --with-work) WITH_WORK=1 ;;
+        --with)
+            shift
+            [[ $# -gt 0 ]] || { printf '%s\n' '--with needs a value' >&2; exit 2; }
+            IFS=, read -r -a _list <<<"$1"
+            PROFILES+=("${_list[@]}") ;;
+        --with-optional) PROFILES+=(optional) ;;
+        --with-work) PROFILES+=(work) ;;
         --help|-h)
-            printf 'Usage: ./scripts/update.sh [--with-optional] [--with-work]\n'
+            printf 'Usage: ./scripts/update.sh [--with LIST|all]\n'
             exit 0
             ;;
         *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
@@ -27,11 +31,17 @@ fi
 brew update
 brew bundle install --file="$DOTFILES/Brewfile"
 [[ -f "$HOME/Brewfile.local" ]] && brew bundle install --file="$HOME/Brewfile.local"
-if ((WITH_OPTIONAL)); then
-    brew bundle install --file="$DOTFILES/Brewfile.optional"
+if [[ " ${PROFILES[*]:-} " == *" all "* ]]; then
+    PROFILES=()
+    for f in "$DOTFILES"/profiles/Brewfile.*; do PROFILES+=("${f##*/Brewfile.}"); done
 fi
-if ((WITH_WORK)); then
-    brew bundle install --file="$DOTFILES/Brewfile.work"
-fi
+for profile in "${PROFILES[@]:-}"; do
+    [[ -n "$profile" ]] || continue
+    if [[ ! -f "$DOTFILES/profiles/Brewfile.$profile" ]]; then
+        printf 'Unknown profile: %s\n' "$profile" >&2
+        exit 2
+    fi
+    brew bundle install --file="$DOTFILES/profiles/Brewfile.$profile"
+done
 
 printf '\nDeclared Homebrew dependencies are up to date. No packages were uninstalled.\n'

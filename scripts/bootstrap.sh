@@ -5,8 +5,7 @@ set -Eeuo pipefail
 DOTFILES="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 SKIP_BREW=0
 SKIP_LINK=0
-WITH_OPTIONAL=0
-WITH_WORK=0
+PROFILES=()
 DRY_RUN=0
 
 usage() {
@@ -15,8 +14,11 @@ Usage: ./scripts/bootstrap.sh [options]
 
   --skip-brew       Do not install Homebrew packages.
   --skip-link       Do not create dotfile symlinks.
-  --with-optional   Also install Brewfile.optional (infrastructure tools).
-  --with-work       Also install Brewfile.work (work-laptop tooling).
+  --with LIST       Also install profiles/Brewfile.<name> for each name in the
+                    comma-separated LIST, or 'all'. Profiles: msp, network,
+                    security, sysadmin, observability, backup, lab, work, optional.
+  --with-optional   Alias for --with optional.
+  --with-work       Alias for --with work.
   --dry-run         Print the actions without changing the machine.
   --help            Show this help.
 
@@ -28,8 +30,13 @@ while (($#)); do
     case "$1" in
         --skip-brew) SKIP_BREW=1 ;;
         --skip-link) SKIP_LINK=1 ;;
-        --with-optional) WITH_OPTIONAL=1 ;;
-        --with-work) WITH_WORK=1 ;;
+        --with)
+            shift
+            [[ $# -gt 0 ]] || { printf '%s\n' '--with needs a value' >&2; exit 2; }
+            IFS=, read -r -a _list <<<"$1"
+            PROFILES+=("${_list[@]}") ;;
+        --with-optional) PROFILES+=(optional) ;;
+        --with-work) PROFILES+=(work) ;;
         --dry-run) DRY_RUN=1 ;;
         --help|-h) usage; exit 0 ;;
         *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; exit 2 ;;
@@ -80,12 +87,18 @@ MESSAGE
     run_bundle "$DOTFILES/Brewfile"
     [[ -f "$HOME/Brewfile.local" ]] && run_bundle "$HOME/Brewfile.local"
 
-    if ((WITH_OPTIONAL)); then
-        run_bundle "$DOTFILES/Brewfile.optional"
+    if [[ " ${PROFILES[*]:-} " == *" all "* ]]; then
+        PROFILES=()
+        for f in "$DOTFILES"/profiles/Brewfile.*; do PROFILES+=("${f##*/Brewfile.}"); done
     fi
-    if ((WITH_WORK)); then
-        run_bundle "$DOTFILES/Brewfile.work"
-    fi
+    for profile in "${PROFILES[@]:-}"; do
+        [[ -n "$profile" ]] || continue
+        if [[ ! -f "$DOTFILES/profiles/Brewfile.$profile" ]]; then
+            printf 'Unknown profile: %s\n' "$profile" >&2
+            exit 2
+        fi
+        run_bundle "$DOTFILES/profiles/Brewfile.$profile"
+    done
 else
     printf 'Skipping Homebrew package installation.\n'
 fi

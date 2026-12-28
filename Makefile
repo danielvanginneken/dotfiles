@@ -1,4 +1,4 @@
-.PHONY: bootstrap install doctor update validate optional work macos-defaults
+.PHONY: bootstrap install doctor update validate profiles macos-defaults
 
 bootstrap:
 	./scripts/bootstrap.sh
@@ -15,11 +15,9 @@ update:
 validate:
 	./scripts/validate.sh
 
-optional:
-	brew bundle install --file=./Brewfile.optional
-
-work:
-	brew bundle install --file=./Brewfile.work
+# Install profiles: make profiles WITH=msp,network  (or WITH=all)
+profiles:
+	./scripts/bootstrap.sh --skip-link --with $(WITH)
 
 macos-defaults:
 	./macos/defaults.sh --apply

@@ -1,0 +1,7 @@
+# Backup and recovery. Practise restores, not just backups.
+# Install with: ./scripts/bootstrap.sh --with backup
+
+brew "age"
+brew "kopia"
+brew "rclone"
+brew "restic"

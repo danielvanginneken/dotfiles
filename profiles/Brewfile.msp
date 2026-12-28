@@ -1,0 +1,11 @@
+# MSP / Microsoft 365 / Windows administration.
+# Install with: ./scripts/bootstrap.sh --with msp
+
+# Modules (Microsoft.Graph, ExchangeOnlineManagement, PnP, Teams) are installed
+# with: pwsh ./powershell/install-modules.ps1
+brew "powershell"
+brew "azure-cli"             # also provides: az bicep install
+cask "windows-app"           # RDP / remote Windows administration
+cask "royal-tsx"             # SSH / RDP / VNC connection manager
+brew "whois"
+brew "bind"                  # dig, nslookup, delv

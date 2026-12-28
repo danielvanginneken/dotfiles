@@ -44,6 +44,7 @@ check_command 'direnv' direnv
 check_command 'zoxide' zoxide
 check_command 'lazygit' lazygit
 check_command 'gitleaks' gitleaks
+check_command 'Trivy' trivy required
 
 printf '\nConfiguration\n'
 for file in "$HOME/.zshenv" "$HOME/.zprofile" "$HOME/.zshrc" "$HOME/.gitconfig" "$HOME/.gitconfig.local"; do
@@ -67,6 +68,27 @@ fi
 
 if command -v docker >/dev/null 2>&1; then
     if docker info >/dev/null 2>&1; then ok 'Docker engine is reachable'; else warn 'Docker is installed but its engine is not running'; fi
+fi
+
+# Profile tools are only checked when the profile looks installed (first tool present).
+profile_check() {
+    local name="$1" probe="$2"; shift 2
+    command -v "$probe" >/dev/null 2>&1 || { printf '  [skip] profile %s not installed\n' "$name"; return 0; }
+    printf '  profile %s\n' "$name"
+    local tool
+    for tool in "$@"; do check_command "  $tool" "$tool"; done
+}
+
+printf '\nProfiles\n'
+profile_check msp pwsh pwsh az dig
+profile_check network nmap nmap mtr iperf3 dig tshark
+profile_check security semgrep semgrep syft grype cosign sops age osv-scanner
+profile_check sysadmin tmux tmux btop htop rsync rclone ncdu
+profile_check observability alloy alloy promtool k6 grpcurl oha
+profile_check backup restic restic kopia rclone
+
+if command -v az >/dev/null 2>&1; then
+    if az account show >/dev/null 2>&1; then ok 'Azure CLI is signed in'; else warn 'Azure CLI is not signed in (az login)'; fi
 fi
 
 printf '\nSummary: %s passed, %s warnings, %s failures\n' "$PASS" "$WARN" "$FAIL"

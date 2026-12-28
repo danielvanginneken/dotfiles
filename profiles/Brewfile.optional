@@ -1,9 +1,8 @@
 # Optional infrastructure / platform engineering tools.
-# Install with: brew bundle install --file ~/dotfiles/Brewfile.optional
+# Install with: brew bundle install --file ~/dotfiles/profiles/Brewfile.optional
 
 brew "act"          # Run GitHub Actions locally
 brew "go"
-brew "trivy"
 
 # Larger or platform-specific applications.
 cask "android-studio"

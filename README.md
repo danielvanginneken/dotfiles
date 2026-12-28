@@ -22,7 +22,8 @@ keys, work paths, and private environment variables never belong in this repo.
 | Mobile | Android platform tools, scrcpy, CocoaPods, Watchman |
 | Quality / security | ShellCheck, shfmt, gitleaks, EditorConfig, ESLint, Prettier |
 | Editor | VS Code settings and extensions for the stacks above |
-| Optional infra | Trivy, act, Go |
+| Security | Trivy and gitleaks (core); Semgrep, Checkov, Syft, Grype, Cosign, SOPS, age (`security` profile) |
+| Optional infra | act, Go |
 
 Databases are provided as local tooling and clients; this setup does **not**
 automatically start persistent database services. Prefer project-level Docker
@@ -104,6 +105,28 @@ The apply script only accepts a Git checkout whose `origin` is
 file inside the checkout and does not touch the checkout’s `.git` directory.
 Review the resulting diff before committing it.
 
+## Profiles
+
+The core `Brewfile` is for every Mac. Role-specific tooling lives in
+`profiles/Brewfile.<name>` and is opt-in:
+
+| Profile | Contents |
+|---|---|
+| `msp` | PowerShell 7, Azure CLI, Windows App, Royal TSX, dig/whois |
+| `network` | Wireshark/tshark, nmap, mtr, iperf3, net-snmp, arp-scan, socat, cloudflared |
+| `security` | Semgrep, Checkov, Syft, Grype, Cosign, OSV-Scanner, SOPS, age, step |
+| `sysadmin` | tmux, btop, htop, ncdu, duf, rsync, rclone, mosh |
+| `observability` | Grafana Alloy, Prometheus/promtool, k6, grpcurl, oha, logcli |
+| `backup` | restic, kopia, rclone, age |
+| `lab` | UTM, Lima |
+| `work` | Employer-specific tooling (Azure DevOps, Atlassian, Salesforce, New Relic, mssql) |
+| `optional` | act, Go, Android Studio, Vorssaint |
+
+Packet capture and port scanning (`network`) may be restricted on employer
+laptops; check policy before installing. After `msp`, install the Microsoft 365
+modules with `pwsh ./powershell/install-modules.ps1 -Profile Core`.
+RSAT / Active Directory / Group Policy tools need a Windows VM or admin host.
+
 ## Installation choices
 
 ```bash
@@ -118,10 +141,13 @@ Review the resulting diff before committing it.
 ./scripts/bootstrap.sh
 
 # Also install optional infrastructure/platform tools
-./scripts/bootstrap.sh --with-optional
+./scripts/bootstrap.sh --with optional
 
 # Also install work-laptop tooling (Azure, Atlassian, Salesforce, mssql, ...)
-./scripts/bootstrap.sh --with-work
+./scripts/bootstrap.sh --with work
+
+# Engineering profiles (comma-separated, or 'all')
+./scripts/bootstrap.sh --with msp,security,sysadmin
 
 # Re-link only, without invoking Homebrew
 ./scripts/bootstrap.sh --skip-brew
@@ -131,7 +157,7 @@ Review the resulting diff before committing it.
 
 # Update declared Homebrew packages (does not uninstall unrelated packages)
 ./scripts/update.sh
-./scripts/update.sh --with-optional
+./scripts/update.sh --with msp,security
 
 # Validate repository files locally
 ./scripts/validate.sh
@@ -173,8 +199,8 @@ dotfiles/
 │   ├── aliases.zsh
 │   └── functions.zsh
 ├── Brewfile
-├── Brewfile.optional
-├── Brewfile.work
+├── profiles/Brewfile.<name>
+├── powershell/install-modules.ps1
 ├── .npmrc.example
 ├── ssh/config.example
 ├── Brewfile.local.example

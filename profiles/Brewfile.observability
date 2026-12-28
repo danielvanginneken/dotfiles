@@ -1,0 +1,9 @@
+# Observability / SRE tooling.
+# Install with: ./scripts/bootstrap.sh --with observability
+
+brew "grafana-alloy"
+brew "grpcurl"
+brew "k6"
+brew "logcli"
+brew "oha"
+brew "prometheus"            # includes promtool
