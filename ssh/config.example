@@ -1,0 +1,8 @@
+# Copied to ~/.ssh/config by install.sh if that file does not exist yet.
+# Never overwritten. Contains no secrets; key files stay in ~/.ssh.
+# Machine-specific Include lines (Colima, OrbStack, ...) go at the top.
+
+Host *
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519

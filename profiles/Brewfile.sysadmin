@@ -1,0 +1,12 @@
+# Systems administration and remote troubleshooting.
+# Install with: ./scripts/bootstrap.sh --with sysadmin
+
+brew "btop"
+brew "duf"
+brew "htop"
+brew "mosh"
+brew "ncdu"
+brew "rclone"
+brew "rsync"
+brew "tmux"
+brew "watch"

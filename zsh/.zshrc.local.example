@@ -1,0 +1,16 @@
+# Copy to ~/.zshrc.local for machine-specific configuration.
+# This file is not tracked by Git.
+
+# Work-only paths and environment variables belong here.
+# export WORK_PROJECTS="$HOME/Work"
+
+# Private tool configuration can be sourced from files outside this repo.
+# [[ -f "$HOME/.config/private/env.zsh" ]] && source "$HOME/.config/private/env.zsh"
+
+# Secrets: keep values in the macOS login keychain, not on disk.
+#   security add-generic-password -s my-api-token -a "$USER" -w -U   # set
+#   security delete-generic-password -s my-api-token                 # remove
+# if _tok=$(security find-generic-password -s my-api-token -w 2>/dev/null); then
+#   export MY_API_TOKEN="$_tok"
+# fi
+# unset _tok

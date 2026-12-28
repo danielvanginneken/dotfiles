@@ -1,0 +1,10 @@
+# Optional infrastructure / platform engineering tools.
+# Install with: brew bundle install --file ~/dotfiles/profiles/Brewfile.optional
+
+brew "act"          # Run GitHub Actions locally
+brew "go"
+
+# Larger or platform-specific applications.
+cask "android-studio"
+# Vorssaint is currently Apple Silicon only.
+cask "vorssaint"

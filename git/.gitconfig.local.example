@@ -1,0 +1,24 @@
+# Copy this file to ~/.gitconfig.local and set machine-specific values.
+# Never commit the real ~/.gitconfig.local.
+
+[user]
+    # Required before your first commit on this machine:
+    # email = you@example.com
+
+[credential]
+    # macOS Keychain. Remove this section on non-macOS systems.
+    helper = osxkeychain
+
+[core]
+    # macOS Git performance options (Git 2.36+ recommended).
+    fsmonitor = true
+    untrackedCache = true
+
+# Optional SSH commit signing. Uncomment only after adding the public key to
+# GitHub as a signing key and confirming that the private key exists locally.
+# [user]
+#     signingKey = ~/.ssh/id_ed25519.pub
+# [gpg]
+#     format = ssh
+# [commit]
+#     gpgSign = true

@@ -1,0 +1,15 @@
+# Network engineering and diagnostics.
+# Install with: ./scripts/bootstrap.sh --with network
+
+# Packet capture and port scanning may be restricted by your employer's policy.
+brew "bind"                  # dig, nslookup, delv
+brew "iperf3"
+brew "mtr"
+brew "net-snmp"
+brew "nmap"
+brew "arp-scan"
+brew "socat"
+brew "whois"
+brew "cloudflared"
+brew "wireshark"             # tshark CLI
+cask "wireshark-app"         # GUI

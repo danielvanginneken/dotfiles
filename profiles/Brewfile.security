@@ -1,0 +1,12 @@
+# DevSecOps / supply-chain security (Trivy and gitleaks are in core).
+# Install with: ./scripts/bootstrap.sh --with security
+
+brew "age"
+brew "checkov"
+brew "cosign"
+brew "grype"
+brew "osv-scanner"
+brew "semgrep"
+brew "sops"
+brew "step"
+brew "syft"
