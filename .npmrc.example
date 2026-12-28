@@ -1,0 +1,10 @@
+; Example ~/.npmrc for a private Azure DevOps npm feed.
+; NEVER commit the real ~/.npmrc: it contains credentials.
+; Prefer reading the token from the keychain via ~/.zshrc.local (NPM_TOKEN)
+; and referencing it as ${NPM_TOKEN} below.
+
+registry=https://pkgs.dev.azure.com/<org>/_packaging/<feed>/npm/registry/
+always-auth=true
+//pkgs.dev.azure.com/<org>/_packaging/<feed>/npm/registry/:username=<org>
+//pkgs.dev.azure.com/<org>/_packaging/<feed>/npm/registry/:_password=${NPM_TOKEN}
+//pkgs.dev.azure.com/<org>/_packaging/<feed>/npm/registry/:email=you@example.com

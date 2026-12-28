@@ -1,0 +1,23 @@
+name: Validate dotfiles
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install shell tooling
+        run: brew install shellcheck actionlint
+
+      - name: Validate configuration and scripts
+        run: ./scripts/validate.sh

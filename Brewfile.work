@@ -1,0 +1,32 @@
+# Work-laptop tooling (Azure DevOps, Atlassian, Salesforce, New Relic, SQL Server).
+# Install with: ./scripts/bootstrap.sh --with-work
+# or: brew bundle install --file ~/dotfiles/Brewfile.work
+
+tap "atlassian/acli"
+
+# CLIs
+brew "atlassian/acli/acli"
+brew "azure-cli"
+brew "newrelic-cli"
+brew "sf"
+
+# Mobile tooling (Android SDK command-line tools)
+cask "android-commandlinetools"
+
+# API clients
+cask "bruno"
+cask "insomnia"
+
+# Atlassian
+cask "teamwork-graph-cli"
+
+# VS Code extensions
+vscode "atlassian.atlascode"
+vscode "github.remotehub"
+vscode "ibm.output-colorizer"
+vscode "ms-azuretools.vscode-azureresourcegroups"
+vscode "ms-mssql.data-workspace-vscode"
+vscode "ms-mssql.mssql"
+vscode "ms-vscode.azure-repos"
+vscode "ms-vscode.remote-repositories"
+vscode "tomoki1207.pdf"

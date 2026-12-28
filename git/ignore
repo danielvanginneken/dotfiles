@@ -9,19 +9,23 @@
 .TemporaryItems
 .DocumentRevisions-V100
 
-# Editor swap and backup files
+# Editors and IDEs
 *.swp
 *.swo
 *~
 .idea/
 
-# Secrets and local env (keep committed templates)
+# Local configuration and secrets
 .env
 .env.*
 !.env.example
 !.env.sample
 .direnv/
 
-# Claude Code, per-machine files
+# Common generated files
+.DS_Store?
+Thumbs.db
+
+# Claude Code machine-local files
 **/.claude/settings.local.json
 CLAUDE.local.md

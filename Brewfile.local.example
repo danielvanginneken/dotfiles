@@ -1,0 +1,7 @@
+# Optional, machine-specific Homebrew packages.
+# Copy to ~/Brewfile.local; never commit the real file to this repository.
+# Keep work-only or licensed applications here rather than in the shared core.
+
+# Examples:
+# brew "terraform"
+# cask "some-work-only-application"
